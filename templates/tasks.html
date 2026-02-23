@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h1>All Tasks</h1>
+
+<table>
+    <thead>
+        <tr>
+            <th>Title</th>
+            <th>Criterion</th>
+            <th>Date</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for task in tasks %}
+        <tr>
+            <td>{{ task.title }}</td>
+
+            {# TODO: Use an {% if %} statement here so that "Planning" tasks display differently.
+               For example: bold text, a label, a background colour, or an icon.
+               Any visible change counts — pick whatever you like. #}
+            <td>{{ task.criterion }}</td>
+
+            <td>{{ task.date }}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+<p>Total tasks: {{ tasks | length }}</p>
+{% endblock %}
